@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>유승태 & 이나현의 모바일 청첩장</title>
+  <title data-i18n="invitationTitle">유승태 & 이나현의 모바일 청첩장</title>
 
   <!-- 카카오톡 / SNS 공유 미리보기 (오픈그래프) -->
   <meta property="og:type" content="website">
@@ -62,10 +62,10 @@
     <section class="hero-section">
 <!-- ✨ 추가된 하객 맞춤형 'To. 누구누구' 영역 (opacity 스타일 적용 가능) -->
   <div class="guest-to-banner">
-    <span class="to-label">To.</span> <span id="guestNameTarget" class="guest-name">소중한 분</span>
+    <span data-i18n="toLabel" class="to-label">To.</span> <span id="guestNameTarget" class="guest-name">소중한 분</span>
   </div>
         <div class="hero-date">2027. O1. 23 SAT AM 11:20</div>
-      <div class="hero-names">유승태 & 이나현</div>
+      <div data-i18n="heroNames" class="hero-names">유승태 & 이나현</div>
 <!-- 1. 화면 전체 오버레이 & 밖에서 걸어오는 GIF (액자 바깥에 위치) -->
 <div id="intro-overlay" class="intro-overlay">
   <!-- 화면 왼쪽 바깥에서 액자로 걸어갈 GIF -->
@@ -74,8 +74,8 @@
    <!-- GIF 하단 안내 영역 -->
   <div class="guest-to-banner">
     <div class="wedding-invite-text">
-      <span class="to-label">To.</span> <span id="guestNameTarget" class="guest-name">소중한 분</span>
-      <p class="invite-message">유승태 &amp; 이나현의 결혼에 초대합니다.</p>
+      <span data-i18n="toLabel" class="to-label">To.</span> <span id="guestNameTarget" class="guest-name">소중한 분</span>
+      <p data-i18n="inviteMessage" class="invite-message">유승태 &amp; 이나현의 결혼에 초대합니다.</p>
     </div>
 
     <!-- 일렬로 배치되어 흔들거리는 이미지 4개 영역 -->
@@ -107,14 +107,14 @@
     <!-- 모시는 글 -->
     <section class="section">
       <div class="section-title">Invitation</div>
-      <p class="invitation-text">
+      <p data-i18n="invitationText" class="invitation-text">
         서로 마주보며 다져온 사랑을<br>
         이제 함께 한 곳을 바라보며 걸어가고자 합니다.<br><br>
         저희 두 사람의 새로운 출발에<br>
         따뜻한 축복을 보내주시면 감사하겠습니다.
       </p>
       
-      <div class="family-relation">
+      <div class="family-relation" data-i18n="familyRelation">
         <p><strong>유찬욱 · 유경옥</strong>의 차남 <strong>유승태</strong></p>
         <p><strong>이진섭 · 이연주</strong>의 차녀 <strong>이나현</strong></p>
       </div>
@@ -126,19 +126,19 @@
       <div class="section-title">Calendar</div>
       <div class="calendar-header">
         <span class="cal-year">2027</span>
-        <span class="cal-month">1월 23일 토요일</span>
-        <span class="cal-time">오전 11시 20분</span>
+        <span data-i18n="weddingDate" class="cal-month">1월 23일 토요일</span>
+        <span data-i18n="weddingTime" class="cal-time">오전 11시 20분</span>
       </div>
 
       <div class="calendar-card">
         <div class="cal-weekdays">
-          <span class="sun">일</span>
-          <span>월</span>
-          <span>화</span>
-          <span>수</span>
-          <span>목</span>
-          <span>금</span>
-          <span class="sat">토</span>
+          <span data-i18n="dateSun" class="sun">일</span>
+          <span data-i18n="dateMon">월</span>
+          <span data-i18n="dateTue">화</span>
+          <span data-i18n="dateWed">수</span>
+          <span data-i18n="dateThur"> 목</span>
+          <span data-i18n="dateFri">금</span>
+          <span data-i18n="dateSat" class="sat">토</span>
         </div>
 
         <!-- 2027년 1월: 1일 금요일 시작 (앞 빈칸 5개) -->
@@ -190,15 +190,15 @@
       </div>
 
       <!-- D-Day 배너 -->
-      <div class="dday-banner" id="ddayBanner">
+      <div class="dday-banner" data-i18n="ddayBanner" id="ddayBanner">
         예식일까지 <span class="dday-highlight" id="ddayCount">-</span>일 남았습니다.
       </div>
     </section>
     <!-- 오시는 길 -->
     <section class="section">
       <div class="section-title">Location</div>
-      <p class="hall-name">더파티움 여의도 그랜드컨밴션홀</p>
-      <p class="hall-address">서울특별시 영등포구 은행로 30 중소기업중앙회</p>
+      <p data-i18n="hallName" class="hall-name">더파티움 여의도 그랜드컨밴션홀</p>
+      <p data-i18n="hallAddress" class="hall-address">서울특별시 영등포구 은행로 30 중소기업중앙회</p>
 
       <div class="map-buttons">
         <a href="https://kko.to/sxSPIwgpey" target="_blank" rel="noopener noreferrer" class="btn-map">카카오맵</a>
@@ -211,7 +211,7 @@
 <!-- 마음 전하실 곳 (축의금 계좌 아코디언) -->
     <section class="section">
       <div class="section-title">Account</div>
-      <p style="font-size: 14px; color: var(--text-sub); margin-bottom: 24px;">
+      <p data-i18n="accountMessage" style="font-size: 14px; color: var(--text-sub); margin-bottom: 24px;">
         축복의 마음을 전하고 싶으신 분들을 위해<br>계좌번호를 안내해 드립니다.
       </p>
 
@@ -219,17 +219,17 @@
         <!-- 1. 신랑측 드롭다운 -->
         <div class="accordion-item">
           <button type="button" class="accordion-header" onclick="toggleAccordion(this)">
-            <span>신랑측에게</span>
+            <span data-i18n="toGroom">신랑측에게</span>
             <span class="arrow-icon"></span>
           </button>
           <div class="accordion-body">
             <div class="account-row">
               <div class="account-info">
-                <span class="role">아버지</span>
+                <span data-i18n="toFather" class="role">아버지</span>
                 <span class="name">유찬욱</span>
                 <span class="bank-num">신한은행 110-214-592832</span>
               </div>
-              <button type="button" class="copy-btn" onclick="copyAccount('110214592832')">복사</button>
+              <button data-i18n="copy" type="button" class="copy-btn" onclick="copyAccount('110214592832')">복사</button>
             </div>
 
             <div class="account-row">
@@ -238,7 +238,7 @@
                 <span class="name">유경옥</span>
                 <span class="bank-num">국민은행 094-21-0631-970</span>
               </div>
-              <button type="button" class="copy-btn" onclick="copyAccount('094210631970')">복사</button>
+              <button data-i18n="copy" type="button" class="copy-btn" onclick="copyAccount('094210631970')">복사</button>
             </div>
 
             <div class="account-row">
@@ -247,7 +247,7 @@
                 <span class="name">유승태</span>
                 <span class="bank-num">신한은행 110-403-392375</span>
               </div>
-              <button type="button" class="copy-btn" onclick="copyAccount('110403392375')">복사</button>
+              <button data-i18n="copy" type="button" class="copy-btn" onclick="copyAccount('110403392375')">복사</button>
             </div>
           </div>
         </div>
@@ -255,7 +255,7 @@
         <!-- 2. 신부측 드롭다운 -->
         <div class="accordion-item">
           <button type="button" class="accordion-header" onclick="toggleAccordion(this)">
-            <span>신부측에게</span>
+            <span data-i18n="toBride">신부측에게</span>
             <span class="arrow-icon"></span>
           </button>
           <div class="accordion-body">
@@ -265,7 +265,7 @@
                 <span class="name">이진섭</span>
                 <span class="bank-num">신한은행 110-495-685607</span>
               </div>
-              <button type="button" class="copy-btn" onclick="copyAccount('44455666666')">복사</button>
+              <button data-i18n="copy" type="button" class="copy-btn" onclick="copyAccount('44455666666')">복사</button>
             </div>
 
             <div class="account-row">
@@ -274,7 +274,7 @@
                 <span class="name">이연주</span>
                 <span class="bank-num">신한은행 110-495-685607</span>
               </div>
-              <button type="button" class="copy-btn" onclick="copyAccount('55566777777')">복사</button>
+              <button data-i18n="copy" type="button" class="copy-btn" onclick="copyAccount('55566777777')">복사</button>
             </div>
 
             <div class="account-row">
@@ -283,7 +283,7 @@
                 <span class="name">이나현</span>
                 <span class="bank-num">신한은행 110-495-685607</span>
               </div>
-              <button type="button" class="copy-btn" onclick="copyAccount('110495685607')">복사</button>
+              <button data-i18n="copy" type="button" class="copy-btn" onclick="copyAccount('110495685607')">복사</button>
             </div>
           </div>
         </div>
@@ -333,51 +333,51 @@
 </div>
 -->
 <!-- HTML -->
-<div class="photobooth-strip">
-  <div class="strip-item">
-    <img src="./images/gif/output.webp" alt="필름 1">
-  </div>
-  <div class="strip-item">
-    <img src="./images/gif/output1.webp" alt="필름 2">
-  </div>
-   <div class="strip-item">
-      <img src="./images/gif/output2.webp" alt="필름 3">
-  </div>
- <div class="strip-item">
-      <img src="./images/gif/output3.webp" alt="필름 3">
-  </div>
-</div>
-
-  <!-- 2. 나란히 배치할 독사진 2장 영역 (신규 추가) -->
-  <div class="duo-grid">
-    <div class="duo-item">
-      <img src="./images/solo1.jpg" alt="베스트 컷 1" loading="lazy">
-    </div>
-    <div class="duo-item">
-      <img src="./images/solo2.jpg" alt="베스트 컷 2" loading="lazy">
-    </div>
-  </div>
-
-      <div class="gallery-grid" id="galleryGrid">
-      <!-- JS로 15장을 동적 생성하거나 아래처럼 마크업으로 배치 -->
-      </div>
-    </section>
-    <!-- ==========================================
-    갤러리 확대 캐러셀 모달
-    ========================================== -->
-    <div id="galleryModal" class="gallery-modal" onclick="closeModalOnBackdrop(event)">
-    <button type="button" class="modal-close-btn" onclick="closeGalleryModal()">&times;</button>
-    <div class="modal-counter"><span id="currentIdx">1</span> / <span id="totalIdx">15</span></div>
-    
-    <div class="modal-content">
-      <button type="button" class="nav-btn prev-btn" onclick="prevSlide(event)">&#10094;</button>
-      <div class="modal-img-wrap">
-        <img id="modalImg" src="" alt="확대 사진">
-      </div>
-      <button type="button" class="nav-btn next-btn" onclick="nextSlide(event)">&#10095;</button>
-    </div>
-  </div>
-
+<!-- <div class="photobooth-strip"> -->
+<!--   <div class="strip-item"> -->
+<!--     <img src="./images/gif/output.webp" alt="필름 1"> -->
+<!--   </div> -->
+<!--   <div class="strip-item"> -->
+<!--     <img src="./images/gif/output1.webp" alt="필름 2"> -->
+<!--   </div> -->
+<!--    <div class="strip-item"> -->
+<!--       <img src="./images/gif/output2.webp" alt="필름 3"> -->
+<!--   </div> -->
+<!--  <div class="strip-item"> -->
+<!--       <img src="./images/gif/output3.webp" alt="필름 3"> -->
+<!--   </div> -->
+<!-- </div> -->
+<!--  -->
+<!--   <!-- 2. 나란히 배치할 독사진 2장 영역 (신규 추가) --> -->
+<!--   <div class="duo-grid"> -->
+<!--     <div class="duo-item"> -->
+<!--       <img src="./images/solo1.jpg" alt="베스트 컷 1" loading="lazy"> -->
+<!--     </div> -->
+<!--     <div class="duo-item"> -->
+<!--       <img src="./images/solo2.jpg" alt="베스트 컷 2" loading="lazy"> -->
+<!--     </div> -->
+<!--   </div> -->
+<!--  -->
+<!--       <div class="gallery-grid" id="galleryGrid"> -->
+<!--       <!-- JS로 15장을 동적 생성하거나 아래처럼 마크업으로 배치 --> -->
+<!--       </div> -->
+<!--     </section> -->
+<!--     <!-- ========================================== -->
+<!--     갤러리 확대 캐러셀 모달 -->
+<!--     ========================================== --> -->
+<!--     <div id="galleryModal" class="gallery-modal" onclick="closeModalOnBackdrop(event)"> -->
+<!--     <button type="button" class="modal-close-btn" onclick="closeGalleryModal()">&times;</button> -->
+<!--     <div class="modal-counter"><span id="currentIdx">1</span> / <span id="totalIdx">15</span></div> -->
+<!--      -->
+<!--     <div class="modal-content"> -->
+<!--       <button type="button" class="nav-btn prev-btn" onclick="prevSlide(event)">&#10094;</button> -->
+<!--       <div class="modal-img-wrap"> -->
+<!--         <img id="modalImg" src="" alt="확대 사진"> -->
+<!--       </div> -->
+<!--       <button type="button" class="nav-btn next-btn" onclick="nextSlide(event)">&#10095;</button> -->
+<!--     </div> -->
+<!--   </div> -->
+<!--  -->
 
   </div>
     </main>

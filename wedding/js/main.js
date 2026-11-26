@@ -327,3 +327,89 @@ document.addEventListener("DOMContentLoaded", function() {
         el.innerText = displayName;
     });
 });
+
+// 다국어 딕셔너리 데이터
+const translations = {
+  ko: {
+    toLabel: "To.",
+    inviteText: "유승태 & 이나현의 결혼에 초대합니다.",
+    defaultGuest: "소중한 분",
+    invitationTitle: "유승태 & 이나현의 결혼에 초대합니다.",
+    heroNames: "유승태 & 이나현",
+    inviteMessage: "유승태 &amp; 이나현의 결혼에 초대합니다.",
+    invitationText: "서로 마주보며 다져온 사랑을<br>이제 함께 한 곳을 바라보며 걸어가고자 합니다.<br><br>저희 두 사람의 새로운 출발에<br>따뜻한 축복을 보내주시면 감사하겠습니다.",
+    hallName: "더파티움 여의도 그랜드컨밴션홀",
+    hallAddress: "서울특별시 영등포구 은행로 30 중소기업중앙회",
+    toGroom: "신랑에게",
+    toBride: "신부에게",
+    familyRelation: "<p><strong>유찬욱 · 유경옥</strong>의 차남 <strong>유승태</strong></p><br><p><strong>이진섭 · 이연주</strong>의 차녀 <strong>이나현</strong></p>",
+    ddayBanner: "예식일까지 <span class='dday-highlight' id='ddayCount'>-</span>일 남았습니다.",
+    accountMessage: "복의 마음을 전하고 싶으신 분들을 위해<br>계좌번호를 안내해 드립니다.",
+    weddingDate: "1월 23일 토요일", 
+    weddingTime: "오전 11시 20분",
+  },
+
+  en: {
+  toLabel: "To.",
+  inviteText: "You are cordially invited to the wedding of Seungtae & Nahyun.",
+  defaultGuest: "Our Valued Guest",
+  invitationTitle: "You are cordially invited to the wedding of Seungtae & Nahyun.",
+  heroNames: "Seungtae Yu & Nahyun Lee",
+  inviteMessage: "You are cordially invited to the wedding of Seungtae Yu &amp; Nahyun Lee.",
+  invitationText: "We have nurtured our love by looking into each other's eyes,<br>and now we wish to walk forward looking in the same direction together.<br><br>We would be deeply grateful<br>if you could send your warm blessings to our new beginning.",
+  hallName: "The Partyum Yeouido Grand Convention Hall",
+  hallAddress: "30, Eunhaeng-ro, Yeongdeungpo-gu, Seoul (Korea Federation of SMEs)",
+  toGroom: "To Groom",
+  toBride: "To Bride",
+  familyRelation: "<p><strong>Seungtae</strong>, second son of <strong>Chanwook Yu & Gyeongok Yu</strong></p><br><p><strong>Nahyun</strong>, second daughter of <strong>Jinseop Lee & Yeonju Lee</strong></p>",
+  ddayBanner: "There are <span class='dday-highlight' id='ddayCount'>-</span> days left until the wedding.",
+  accountMessage: "For those who wish to express their warm regards,<br>we have provided our account numbers below.",
+  weddingDate: "January 23th, Sat", 
+  weddingTime: "11:20 AM",
+},
+
+fr: {
+  toLabel: "À.",
+  inviteText: "Vous êtes cordialement invités au mariage de Seungtae & Nahyun.",
+  defaultGuest: "Cher invité",
+  invitationTitle: "Vous êtes cordialement invités au mariage de Seungtae & Nahyun.",
+  heroNames: "Seungtae Yu & Nahyun Lee",
+  inviteMessage: "Vous êtes cordialement invités au mariage de Seungtae Yu &amp; Nahyun Lee.",
+  invitationText: "Après avoir nourri notre amour en nous regardant dans les yeux,<br>nous souhaitons désormais avancer ensemble dans la même direction.<br><br>Nous serions ravis<br>de recevoir vos chaleureuses bénédictions pour notre nouveau départ.",
+  hallName: "The Partyum Yeouido Grand Convention Hall",
+  hallAddress: "30, Eunhaeng-ro, Yeongdeungpo-gu, Séoul",
+  toGroom: "Au marié",
+  toBride: "À la mariée",
+  familyRelation: "<p><strong>Seungtae</strong>, second fils de <strong>Chanwook Yu & Gyeongok Yu</strong></p><br><p><strong>Nahyun</strong>, seconde fille de <strong>Jinseop Lee & Yeonju Lee</strong></p>",
+  ddayBanner: "Il reste <span class='dday-highlight' id='ddayCount'>-</span> jours avant le mariage.",
+  accountMessage: "Pour ceux qui souhaitent nous témoigner leur affection,<br>nous vous indiquons nos numéros de compte ci-dessous.",
+  weddingDate: "samedi 23 janvier",
+  weddingTime: "11:20"
+}, 
+};
+
+document.addEventListener("DOMContentLoaded", function() {
+  // 1. URL 파라미터나 기본값으로 언어 설정 (예: ?lang=en, 기본값은 ko)
+  const urlParams = new URLSearchParams(window.location.search);
+  const lang = urlParams.get('lang') || 'ko';
+
+  // 지원하지 않는 언어면 한국어로 폴백
+  const currentLang = translations[lang] ? lang : 'ko';
+
+  // 2. data-i18n 속성이 있는 모든 요소를 찾아 텍스트 교체
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (translations[currentLang][key]) {
+      el.innerHTML = translations[currentLang][key];
+    }
+  });
+
+  // 3. 게스트 이름 처리 (URL에 name이 없을 때 언어별 기본값 적용)
+  const guestName = urlParams.get('name');
+  const nameTargets = document.querySelectorAll('.guest-name');
+  const displayName = (guestName && guestName.trim() !== "") ? guestName : translations[currentLang].defaultGuest;
+
+  nameTargets.forEach(el => {
+    el.innerText = displayName;
+  });
+});
