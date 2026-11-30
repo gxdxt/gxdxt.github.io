@@ -59,7 +59,7 @@
   <div class="container">
     
     <!-- 메인 커버 -->
-    <section class="hero-section">
+    <section class="hero-section" data-aos="fade-up">
 <!-- ✨ 추가된 하객 맞춤형 'To. 누구누구' 영역 (opacity 스타일 적용 가능) -->
   <div class="guest-to-banner">
     <span data-i18n="toLabel" class="to-label">To.</span> <span id="guestNameTarget" class="guest-name">소중한 분</span>
@@ -91,7 +91,7 @@
 </div>
 
 <!-- 2. 폴라로이드 액자 영역 -->
-<div class="hero-image-wrap">
+<div class="hero-image-wrap" data-aos="fade-up">
   <div class="polaroid-photo-box">
     <!-- 메인 배경 사진 -->
     <img src="./images/opst2.png" alt="메인 웨딩 사진" class="main-photo">
@@ -122,7 +122,7 @@
 <!-- ==========================================
          Calendar & D-Day Section
          ========================================== -->
-    <section class="section">
+    <section class="section" data-aos="fade-up">
       <div class="section-title">Calendar</div>
       <div class="calendar-header">
         <span class="cal-year">2027</span>
@@ -340,6 +340,14 @@
   <div id="toast">계좌번호가 복사되었습니다.</div>
 <!-- 분리된 자바스크립트 -->
 <script src="./js/main.js?v=6"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 800, // 부드럽게 올라오는 시간 (0.8초)
+      once: true,    // 스크롤 올렸다 내려도 다시 숨겨지지 않음
+      offset: 50     // 화면 하단에서 50px 올라왔을 때 시작
+    });
+  </script>a
 
 </body>
 </html>
