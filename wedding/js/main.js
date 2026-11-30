@@ -4,16 +4,16 @@ console.log("🔥 main.js 파일 맨 윗줄 로드됨!");
    ========================================================================== */
 // Unsplash 기반 고화질 웨딩 목업 15장
 const galleryImages = [
-  "./images/img1.JPG",
- "./images/img2.JPG",
- "./images/img3.JPG",
-"./images/img4.JPG",
-"./images/img5.JPG",
-"./images/img6.JPG",
-"./images/img7.JPG",
-"./images/img8.JPG",
-"./images/img9.JPG",
-  "./images/img10.JPG",
+  "./images/img1.jpeg",
+ "./images/img2.jpeg",
+ "./images/img3.jpeg",
+"./images/img4.jpeg",
+"./images/img5.jpeg",
+"./images/img6.jpeg",
+"./images/img7.jpeg",
+"./images/img8.jpeg",
+"./images/img9.jpeg",
+  "./images/img10.jpeg",
 ];
 
 let currentIndex = 0;
