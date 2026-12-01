@@ -52,6 +52,10 @@ img {
   -ms-user-select: none;
   user-select: none;
   pointer-events: auto;        /* 터치나 클릭 이벤트는 유지하되 드래그/저장 방지 */
+
+
+  /* 3. 이미지 드래그 및 선택 방지 */
+  -webkit-user-drag: none;
 }
 
 /* ==========================================================================

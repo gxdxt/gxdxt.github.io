@@ -112,10 +112,12 @@
     <section class="section" data-aos="fade-up">
       <div class="section-title">Invitation</div>
       <p data-i18n="invitationText" class="invitation-text">
-        서로 마주보며 다져온 사랑을<br>
-        이제 함께 한 곳을 바라보며 걸어가고자 합니다.<br><br>
-        저희 두 사람의 새로운 출발에<br>
-        따뜻한 축복을 보내주시면 감사하겠습니다.
+      서로 마주 보며 키워온 사랑으로 이제는 같은 곳을 바라보며 함께 걸어가려 합니다.<br><br>
+
+      저희 두 사람의 새로운 시작에<br>
+      따뜻한 축복을 더해 주시면 감사하겠습니다.<br><br>
+
+귀한 시간을 내어 함께해 주시는 모든 분들의 마음을 오래도록 소중히 간직하겠습니다.
       </p>
       
       <div class="family-relation" data-i18n="familyRelation">
@@ -124,14 +126,28 @@
       </div>
     </section>
 <!-- ==========================================
+    three cut image     
+    ========================================== -->
+    <section class="section no-border" data-aos="fade-up">
+        <!-- <div class="section-title">Gallery</div> -->
+<div class="photobooth-strip">
+  <div class="strip-item">
+    <img src="./images/img14.jpeg" alt="필름 2">
+  </div>
+</div>
+    </section>
+
+
+
+<!-- ==========================================
          Calendar & D-Day Section
          ========================================== -->
     <section class="section" data-aos="fade-up">
-      <div class="section-title">Calendar</div>
+      <div class="section-title">WEDDING DAY</div>
       <div class="calendar-header">
-        <span class="cal-year">2027</span>
-        <span data-i18n="weddingDate" class="cal-month">1월 23일 토요일</span>
-        <span data-i18n="weddingTime" class="cal-time">오전 11시 20분</span>
+          <!-- <span class="cal-year">2027</span> -->
+        <span data-i18n="weddingDate" class="cal-month">2027년 1월 23일 토요일 오전 11시 20분</span>
+        <span data-i18n="weddingTime" class="cal-time">더파티움 여의도 그랜드컨벤션홀</span>
       </div>
 
       <div class="calendar-card">
@@ -198,6 +214,50 @@
         예식일까지 <span class="dday-highlight" id="ddayCount">-</span>일 남았습니다.
       </div>
     </section>
+   <!-- ==========================================
+    Gallery Section (3열 그리드)
+    ========================================== -->
+    <section class="section no-border" data-aos="fade-up">
+      <div class="section-title">Gallery</div>
+<div class="photobooth-strip">
+  <div class="strip-item">
+    <img src="./images/gif/output1.gif" alt="필름 2">
+  </div>
+   <div class="strip-item">
+      <img src="./images/gif/output2.gif" alt="필름 3">
+  </div>
+</div>
+
+  <!-- 2. 나란히 배치할 독사진 2장 영역 (신규 추가) -->
+  <div class="duo-grid">
+    <div class="duo-item">
+      <img src="./images/solo1.jpeg" alt="베스트 컷 1" loading="lazy">
+    </div>
+    <div class="duo-item">
+      <img src="./images/solo2.jpeg" alt="베스트 컷 2" loading="lazy">
+    </div>
+  </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+      <!-- JS로 15장을 동적 생성하거나 아래처럼 마크업으로 배치 -->
+      </div>
+    </section>
+    <!-- ==========================================
+    갤러리 확대 캐러셀 모달
+    ========================================== -->
+    <div id="galleryModal" class="gallery-modal" onclick="closeModalOnBackdrop(event)">
+    <button type="button" class="modal-close-btn" onclick="closeGalleryModal()">&times;</button>
+    <div class="modal-counter"><span id="currentIdx">1</span> / <span id="totalIdx">15</span></div>
+    
+    <div class="modal-content">
+      <button type="button" class="nav-btn prev-btn" onclick="prevSlide(event)">&#10094;</button>
+      <div class="modal-img-wrap">
+        <img id="modalImg" src="" alt="확대 사진">
+      </div>
+      <button type="button" class="nav-btn next-btn" onclick="nextSlide(event)">&#10095;</button>
+    </div>
+  </div>
+</div>
     <!-- 오시는 길 -->
     <section class="section" data-aos="fade-up">
       <div class="section-title">Location</div>
@@ -293,51 +353,7 @@
         </div>
       </div>
     </section> 
-    <!-- ==========================================
-    Gallery Section (3열 그리드)
-    ========================================== -->
-    <section class="section no-border" data-aos="fade-up">
-      <div class="section-title">Gallery</div>
-<div class="photobooth-strip">
-  <div class="strip-item">
-    <img src="./images/gif/output1.gif" alt="필름 2">
-  </div>
-   <div class="strip-item">
-      <img src="./images/gif/output2.gif" alt="필름 3">
-  </div>
-</div>
-
-  <!-- 2. 나란히 배치할 독사진 2장 영역 (신규 추가) -->
-  <div class="duo-grid">
-    <div class="duo-item">
-      <img src="./images/solo1.jpeg" alt="베스트 컷 1" loading="lazy">
-    </div>
-    <div class="duo-item">
-      <img src="./images/solo2.jpeg" alt="베스트 컷 2" loading="lazy">
-    </div>
-  </div>
-
-      <div class="gallery-grid" id="galleryGrid">
-      <!-- JS로 15장을 동적 생성하거나 아래처럼 마크업으로 배치 -->
-      </div>
-    </section>
-    <!-- ==========================================
-    갤러리 확대 캐러셀 모달
-    ========================================== -->
-    <div id="galleryModal" class="gallery-modal" onclick="closeModalOnBackdrop(event)">
-    <button type="button" class="modal-close-btn" onclick="closeGalleryModal()">&times;</button>
-    <div class="modal-counter"><span id="currentIdx">1</span> / <span id="totalIdx">15</span></div>
-    
-    <div class="modal-content">
-      <button type="button" class="nav-btn prev-btn" onclick="prevSlide(event)">&#10094;</button>
-      <div class="modal-img-wrap">
-        <img id="modalImg" src="" alt="확대 사진">
-      </div>
-      <button type="button" class="nav-btn next-btn" onclick="nextSlide(event)">&#10095;</button>
-    </div>
-  </div>
-</div>
-
+ 
   </div>
     </main>
   <!-- 토스트 팝업 레이어 -->
@@ -351,7 +367,7 @@
       //once: true,    // 스크롤 올렸다 내려도 다시 숨겨지지 않음
       offset: 30     // 화면 하단에서 50px 올라왔을 때 시작
     });
-  </script>a
+  </script>
 
 </body>
 </html>
