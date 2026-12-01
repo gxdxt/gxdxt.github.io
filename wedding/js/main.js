@@ -14,6 +14,10 @@ const galleryImages = [
 "./images/img8.jpeg",
 "./images/img9.jpeg",
   "./images/img10.jpeg",
+  "./images/img11.jpeg",
+  "./images/img12.jpeg",
+  "./images/img13.jpeg",
+  "./images/img14.jpeg",
 ];
 
 let currentIndex = 0;
