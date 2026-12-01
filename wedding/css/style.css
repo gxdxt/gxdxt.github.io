@@ -1143,3 +1143,71 @@ img {
     transform: rotate(5deg) translateY(0px);
   }
 }
+
+/* ==========================================
+   교통 및 주차 안내 (Location 하위)
+   ========================================== */
+.transport-info {
+  margin-top: 36px;
+  text-align: left;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.transport-item {
+  padding: 24px 4px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.transport-item:last-child {
+  border-bottom: none;
+  padding-bottom: 4px;
+}
+
+.transport-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #999999; /* 사진과 동일한 연한 그레이 타이틀 */
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.transport-icon {
+  width: 17px;
+  height: 17px;
+  color: #b0b0b0;
+  flex-shrink: 0;
+}
+
+.transport-body {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #333333;
+  word-break: keep-all;
+}
+
+.transport-highlight {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+/* 실제 지하철 노선 색상 포인트 (너무 튀지 않게 톤 다운) */
+.transport-highlight.line-9 {
+  color: #a68446; /* 9호선 골드브라운 */
+}
+
+.transport-highlight.line-5 {
+  color: #7c5295; /* 5호선 퍼플 */
+}
+
+.transport-desc {
+  color: #444444;
+  margin: 0;
+}
+
+.transport-desc .arrow {
+  color: #aaaaaa;
+  font-size: 12px;
+  margin: 0 3px;
+}
