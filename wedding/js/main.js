@@ -348,8 +348,8 @@ const translations = {
     familyRelation: "<p><strong>유찬욱 · 유경옥</strong>의 차남 <strong>유승태</strong></p><br><p><strong>이진섭 · 이연주</strong>의 차녀 <strong>이나현</strong></p>",
     ddayBanner: "예식일까지 <span class='dday-highlight' id='ddayCount'>-</span>일 남았습니다.",
     accountMessage: "복의 마음을 전하고 싶으신 분들을 위해<br>계좌번호를 안내해 드립니다.",
-    weddingDate: "1월 23일 토요일", 
-    weddingTime: "오전 11시 20분",
+    weddingDate: "2027년 1월 23일 토요일", 
+    weddingTime: "2027년 1월 23일 토요일 오전 11시 20분",
   },
 
   en: {
@@ -368,7 +368,7 @@ const translations = {
   ddayBanner: "There are <span class='dday-highlight' id='ddayCount'>-</span> days left until the wedding.",
   accountMessage: "For those who wish to express their warm regards,<br>we have provided our account numbers below.",
   weddingDate: "January 23th, Sat", 
-  weddingTime: "11:20 AM",
+  weddingTime: "11:20 AM January 23th, Sat 2027"
 },
 
 fr: {
@@ -386,8 +386,8 @@ fr: {
   familyRelation: "<p><strong>Seungtae</strong>, second fils de <strong>Chanwook Yu & Gyeongok Yu</strong></p><br><p><strong>Nahyun</strong>, seconde fille de <strong>Jinseop Lee & Yeonju Lee</strong></p>",
   ddayBanner: "Il reste <span class='dday-highlight' id='ddayCount'>-</span> jours avant le mariage.",
   accountMessage: "Pour ceux qui souhaitent nous témoigner leur affection,<br>nous vous indiquons nos numéros de compte ci-dessous.",
-  weddingDate: "samedi 23 janvier",
-  weddingTime: "11:20"
+  weddingDate: "11:20 samedi 23 janvier 2027",
+  weddingTime: "111:20 samedi 23 janvier 2027"
 }, 
 };
 
