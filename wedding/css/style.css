@@ -531,6 +531,16 @@ img {
   opacity: 0.85;
 }
 
+.modal-img-wrap {
+  background-color: transparent;
+  transform: translateZ(0); /* GPU 레이어 강제 분리로 잔상 방지 */
+}
+
+#modalImg {
+  will-change: opacity;
+  backface-visibility: hidden;
+}
+
 /* ==========================================================================
    Gallery Modal & Carousel
    ========================================================================== */

@@ -62,15 +62,35 @@ function closeModalOnBackdrop(e) {
   }
 }
 
+let modalLoadToken = 0; // 버튼을 빠르게 연타할 때 이전 사진이 덮어쓰는 것 방지
+
 function updateModalView() {
   const modalImg = document.getElementById("modalImg");
+  const targetSrc = galleryImages[currentIndex];
+  const currentToken = ++modalLoadToken;
+
+  // 1. 숫자 카운터 즉시 변경
+  document.getElementById("currentIdx").textContent = currentIndex + 1;
+
+  // 2. 이전 사진 잔상 즉시 제거
+  modalImg.style.transition = "none";
   modalImg.style.opacity = 0;
-  
-  setTimeout(() => {
-    modalImg.src = galleryImages[currentIndex];
-    document.getElementById("currentIdx").textContent = currentIndex + 1;
-    modalImg.style.opacity = 1;
-  }, 100);
+  modalImg.removeAttribute("src");
+
+  // 3. 새 이미지를 미리 완전히 로드 & 디코딩한 뒤 표시
+  const loader = new Image();
+  loader.src = targetSrc;
+
+  loader.onload = () => {
+    // 로딩 중에 사용자가 다음 버튼을 또 눌렀다면 이전 요청 무시
+    if (currentToken !== modalLoadToken) return;
+
+    modalImg.src = targetSrc;
+    requestAnimationFrame(() => {
+      modalImg.style.transition = "opacity 0.15s ease";
+      modalImg.style.opacity = 1;
+    });
+  };
 }
 
 function prevSlide(e) {
