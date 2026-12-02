@@ -380,7 +380,7 @@ const translations = {
     heroNames: "유승태 & 이나현",
     inviteMessage: "유승태 &amp; 이나현의 결혼에 초대합니다.",
     invitationText: "서로 마주 보며 키워온 사랑으로 이제는 같은 곳을 바라보며<br> 함께 걸어가려 합니다.<br><br>저희 두 사람의 새로운 시작에<br>따뜻한 축복을 더해 주시면 감사하겠습니다.<br><br>귀한 시간을 내어 함께해 주시는 모든 분들의 마음을<br>오래도록 소중히 간직하겠습니다.",
-    hallName: "더파티움 여의도 그랜드컨밴션홀",
+    hallName: "더파티움 여의도 그랜드컨벤션홀",
     hallAddress: "서울특별시 영등포구 은행로 30 중소기업중앙회",
     toGroom: "신랑에게",
     toBride: "신부에게",
