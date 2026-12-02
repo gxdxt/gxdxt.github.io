@@ -11,6 +11,7 @@ const galleryImages = [
 "./images/img5.jpeg",
 "./images/img6.jpeg",
 "./images/img7.jpeg",
+"./images/img7-1.jpeg",
 "./images/img8.jpeg",
 "./images/img9.jpeg",
   "./images/img10.jpeg",
