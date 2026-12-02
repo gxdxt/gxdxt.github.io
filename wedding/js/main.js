@@ -455,3 +455,43 @@ document.addEventListener("DOMContentLoaded", function() {
     el.innerText = displayName;
   });
 });
+
+function copyAccount(accountNumber) {
+  // 최신 브라우저 클립보드 API 시도
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(accountNumber).then(() => {
+      showToast();
+    }).catch(() => {
+      fallbackCopy(accountNumber);
+    });
+  } else {
+    // 카카오톡 인앱 브라우저 등 구형/비보안 환경 대응
+    fallbackCopy(accountNumber);
+  }
+}
+
+function fallbackCopy(text) {
+  const textArea = document.createElement("textarea");
+  textArea.value = text;
+  textArea.style.position = "fixed";
+  textArea.style.left = "-9999px";
+  document.body.appendChild(textArea);
+  textArea.focus();
+  textArea.select();
+  try {
+    document.execCommand('copy');
+    showToast();
+  } catch (err) {
+    alert('계좌번호 복사에 실패했습니다. 직접 복사해 주세요: ' + text);
+  }
+  document.body.removeChild(textArea);
+}
+
+function showToast() {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  toast.classList.add('show'); // CSS의 토스트 활성화 클래스명에 맞춰주세요 (예: 'show' 또는 'active')
+  setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2000);
+}
