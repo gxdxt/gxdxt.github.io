@@ -130,6 +130,18 @@ function handleSwipe() {
     else nextSlide();
   }
 }
+
+// 갤러리 및 모달 영역 길게 누르기/우클릭 차단
+document.addEventListener("contextmenu", function (e) {
+  if (
+    e.target.tagName === "IMG" ||
+    e.target.closest(".gallery-item") ||
+    e.target.closest(".modal-img-wrap") ||
+    e.target.closest(".gallery-modal")
+  ) {
+    e.preventDefault();
+  }
+}, { passive: false });
 // ==========================================================================
 // BGM Controller (디버그 콘솔 강화 버전)
 // ==========================================================================

@@ -43,19 +43,33 @@ body {
   overflow-x: hidden; /* 가로 스크롤 방지 */
 }
 
-/* 이미지 길게 누를 때 뜨는 메뉴 및 드래그 방지 */
-img {
-  -webkit-touch-callout: none; /* iOS Safari에서 길게 눌러 메뉴 뜨는 것 방지 */
-  -webkit-user-select: none;   /* 사파리 텍스트/이미지 선택 방지 */
-  -khtml-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-  pointer-events: auto;        /* 터치나 클릭 이벤트는 유지하되 드래그/저장 방지 */
+/* 1. 이미지 자체 터치/선택 차단 */
+img,
+.gallery-item img,
+#modalImg {
+  -webkit-touch-callout: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-user-drag: none !important;
+  pointer-events: none !important;
+}
 
+/* 2. 부모 영역에 투명 보호막을 덮어 OS가 이미지로 인식하지 못하게 차단 */
+.gallery-item,
+.modal-img-wrap {
+  position: relative;
+  -webkit-touch-callout: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
 
-  /* 3. 이미지 드래그 및 선택 방지 */
-  -webkit-user-drag: none;
+.gallery-item::after,
+.modal-img-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0; /* top: 0; right: 0; bottom: 0; left: 0; 과 동일 */
+  z-index: 2;
+  background: transparent;
 }
 
 /* ==========================================================================
