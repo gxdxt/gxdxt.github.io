@@ -374,7 +374,7 @@ const translations = {
     toBride: "신부에게",
     familyRelation: "<p><strong>유찬욱 · 유경옥</strong>의 차남 <strong>유승태</strong></p><br><p><strong>이진섭 · 이연주</strong>의 차녀 <strong>이나현</strong></p>",
     ddayBanner: "예식일까지 <span class='dday-highlight' id='ddayCount'>-</span>일 남았습니다.",
-    accountMessage: "복의 마음을 전하고 싶으신 분들을 위해<br>계좌번호를 안내해 드립니다.",
+    accountMessage: "참석이 어려우신 분들을 위해 기재했습니다<br>너그러운 마음으로 양해 부탁드립니다.",
     weddingDate: "2027년 1월 23일 토요일", 
     weddingTime: "2027년 1월 23일 토요일 오전 11시 20분",
   },
