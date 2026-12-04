@@ -159,7 +159,7 @@ img,
 }
 
 .family-relation {
-  font-size: 14px;
+  font-size: 17px;
   line-height: 2;
   color: var(--text-sub);
 }
@@ -795,7 +795,7 @@ img,
 
 .cal-time {
   display: block;
-  font-size: 13px;
+  font-size: 20px;
   color: var(--text-sub);
   margin-top: 4px;
 }
@@ -829,7 +829,7 @@ img,
 }
 
 .cal-day {
-  font-size: 13px;
+  font-size: 20px;
   color: var(--text-main);
   display: flex;
   align-items: center;
