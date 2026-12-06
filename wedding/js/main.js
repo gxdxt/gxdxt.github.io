@@ -495,3 +495,109 @@ function showToast() {
     toast.classList.remove('show');
   }, 2000);
 }
+
+// 방명록
+const GUESTBOOK_API_URL = "https://script.google.com/macros/s/AKfycbwCiPekUZasq7N4ZYEYCdjsQsykP-diT1jMtCLObuMinNZ_8N4TE3s0EqUrfmPFt52S/exec";
+
+// XSS 방지용 텍스트 변환
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+// 1. 방명록 목록 불러오기
+async function loadGuestbook() {
+  const listEl = document.getElementById("guestbookList");
+  if (!listEl) return;
+
+  try {
+    const res = await fetch(GUESTBOOK_API_URL);
+    const json = await res.json();
+
+    if (!json.data || json.data.length === 0) {
+      listEl.innerHTML = `<p class="gb-empty">첫 번째 축하 메시지를 남겨주세요!</p>`;
+      return;
+    }
+
+    listEl.innerHTML = json.data.map(item => `
+      <div class="gb-card">
+        <div class="gb-card-header">
+          <span class="gb-author">${escapeHtml(item.name)}</span>
+          <div class="gb-meta">
+            <span>${escapeHtml(item.date)}</span>
+            <button type="button" class="gb-delete-btn" onclick="deleteGuestbook('${item.id}')">✕</button>
+          </div>
+        </div>
+        <p class="gb-content">${escapeHtml(item.message)}</p>
+      </div>
+    `).join("");
+  } catch (err) {
+    listEl.innerHTML = `<p class="gb-empty">방명록을 불러오지 못했습니다.</p>`;
+  }
+}
+
+// 2. 방명록 등록하기
+document.getElementById("guestbookForm")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const btn = document.getElementById("gbSubmitBtn");
+  const name = document.getElementById("gbName").value.trim();
+  const password = document.getElementById("gbPassword").value.trim();
+  const message = document.getElementById("gbMessage").value.trim();
+
+  if (!name || !password || !message) return;
+
+  btn.disabled = true;
+  btn.textContent = "등록 중...";
+
+  try {
+    // Apps Script CORS 우회를 위해 text/plain으로 전송
+    const res = await fetch(GUESTBOOK_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "create", name, password, message })
+    });
+    const result = await res.json();
+
+    if (result.status === "success") {
+      document.getElementById("guestbookForm").reset();
+      await loadGuestbook();
+    } else {
+      alert("등록에 실패했습니다.");
+    }
+  } catch (err) {
+    alert("네트워크 오류가 발생했습니다.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "축하 메시지 남기기";
+  }
+});
+
+// 3. 방명록 삭제하기
+async function deleteGuestbook(id) {
+  const password = prompt("작성 시 입력한 비밀번호를 입력해주세요.");
+  if (!password) return;
+
+  try {
+    const res = await fetch(GUESTBOOK_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "delete", id, password })
+    });
+    const result = await res.json();
+
+    alert(result.message);
+    if (result.status === "success") {
+      await loadGuestbook();
+    }
+  } catch (err) {
+    alert("삭제 처리 중 오류가 발생했습니다.");
+  }
+}
+
+// 페이지 로드 시 방명록 실행
+document.addEventListener("DOMContentLoaded", loadGuestbook);
+

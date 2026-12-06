@@ -418,6 +418,26 @@
         </div>
       </div>
     </section> 
+    <section class="guestbook-section" data-aos="fade-up">
+  <h2 class="section-title">GUESTBOOK</h2>
+  <p class="section-subtitle">따뜻한 축하의 마음을 남겨주세요</p>
+
+  <!-- 방명록 입력 폼 -->
+  <form id="guestbookForm" class="guestbook-form">
+    <div class="gb-input-row">
+      <input type="text" id="gbName" placeholder="이름" maxlength="15" required>
+      <input type="password" id="gbPassword" placeholder="비밀번호 (삭제용)" maxlength="10" required>
+    </div>
+    <textarea id="gbMessage" placeholder="축하 메시지를 입력해주세요 (최대 200자)" maxlength="200" rows="3" required></textarea>
+    <button type="submit" id="gbSubmitBtn" class="gb-submit-btn">축하 메시지 남기기</button>
+  </form>
+
+  <!-- 방명록 리스트 -->
+  <div id="guestbookList" class="guestbook-list">
+    <p class="gb-loading">방명록을 불러오는 중입니다...</p>
+  </div>
+</section>
+
 </div>
   </div>
     </main>
